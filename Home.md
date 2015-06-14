@@ -64,6 +64,11 @@ Chapter 5 of the textbook [0] suggests that time-varying reference systems can b
 
 **Can we use this to do a linearized reference model `A_m` for a truly nonlinear system** like rigid-body dynamics?  **Is there any reason to use a linearized reference in this case, rather than the known nonlinear dynamics?**
 
+Bugs
+----
+
+The reason `NaN` can appear in solutions is the way that the CasADi-friendly projection operator is defined.  If `grad(f) == 0`, then the multiplicative switch ``(ft `geq` 0)*(dfty `gt` 0)`` will be 0.  Unfortunately, `0 * NaN = NaN`.
+
 References
 ----------
 
