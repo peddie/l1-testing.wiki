@@ -64,6 +64,14 @@ Chapter 5 of the textbook [0] suggests that time-varying reference systems can b
 
 **Can we use this to do a linearized reference model `A_m` for a truly nonlinear system** like rigid-body dynamics?  **Is there any reason to use a linearized reference in this case, rather than the known nonlinear dynamics?**
 
+## MIMO unmodeled dynamics
+
+We spent a long time understanding the `H_m^(-1) * H_um` term in the MIMO architectures.  Here's our current understanding.  `σ` is partitioned into two parts: `σ_m`, which represents input disturbances in the part of the state space spanned by `B_m`, and `σ_um`, which represents input disturbances in the part of the state space not spanned by `B_m`.  `σ_um` is run through the dynamics `H_um` = `C(sI - A_m)B_um` to determine the effect of the estimated unmodeled input disturbances on the system state.  This quantity is then run through the inverse dynamics of `H_m` to determine what control signals we could give to cancel out these effects on the state.  This is the source of the requirement that `H_m` be minimum-phase.
+
+When we ask GNU Octave to invert `H_m`, we get out a system in expanded state-space form (`E xdot = A_m x + B_m u`) with 5 states, and when we form the combined system `H_m^(-1) H_um`, we get 8 states.  We don't yet understand exactly what's going on here.  It seems like perhaps you get a DAE out, and the controller has to satisfy the DAE constraints when updating its internal states.
+
+Question: is there any approximate form we could give that doesn't involve this gnarly inverse and DAE stuff but still gives some approximation to the right control inputs to cancel out the unmodeled dynamics?
+
 Bugs
 ----
 
@@ -87,3 +95,7 @@ References
 [6] [Multivariable Feedback Control: Analysis and Design](http://een.iust.ac.ir/profs/Jahed/MultiVariable/Multivariable%20Feedback%20Control%20-%20Analysis%20and%20Design.pdf)
 
 [7] [Attitude Control of a Multicopter using L1 augmented Quaternion based Backstepping](http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=7024376)
+
+[8] [Analysis of Linear L1 Adaptive Control Architectures for Aerospace Applications](http://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=3402215&fileOId=3909784)
+
+[9] [Augmenting L1 adaptive control of piecewise constant type to a fighter aircraft](http://www.control.lth.se/documents/2012/pett_etal2012gnc.pdf)
