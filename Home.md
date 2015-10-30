@@ -68,9 +68,13 @@ Chapter 5 of the textbook [0] suggests that time-varying reference systems can b
 
 We spent a long time understanding the `H_m^(-1) * H_um` term in the MIMO architectures.  Here's our current understanding.  `σ` is partitioned into two parts: `σ_m`, which represents input disturbances in the part of the state space spanned by `B_m`, and `σ_um`, which represents input disturbances in the part of the state space not spanned by `B_m`.  `σ_um` is run through the dynamics `H_um` = `C(sI - A_m)B_um` to determine the effect of the estimated unmodeled input disturbances on the system state.  This quantity is then run through the inverse dynamics of `H_m` to determine what control signals we could give to cancel out these effects on the state.  This is the source of the requirement that `H_m` be minimum-phase.
 
-When we ask GNU Octave to invert `H_m`, we get out a system in expanded state-space form (`E xdot = A_m x + B_m u`) with 5 states, and when we form the combined system `H_m^(-1) H_um`, we get 8 states.  We don't yet understand exactly what's going on here.  It seems like perhaps you get a DAE out, and the controller has to satisfy the DAE constraints when updating its internal states.
+When we ask GNU Octave to invert `H_m`, we get out a system in expanded state-space form (`E xdot = A_m x + B_m u`) with 5 states, and when we form the combined system `H_m^(-1) H_um`, we get 8 states.  The system `H_m^(-1) H_um` isn't proper on its own.  It seems like either
 
-Question: is there any approximate form we could give that doesn't involve this gnarly inverse and DAE stuff but still gives some approximation to the right control inputs to cancel out the unmodeled dynamics?
+ - there is a trick to realizing systems of this form, possibly relying on the fact that `B_um` is the null space of `B_m` to make things proper.  I haven't found anything suggestive in [6], but this is not my area of expertise.
+
+ - a larger segment of the controller (maybe the reference model, adaptive loop and input filter `D(s)` all together) can be realized as a proper system.  If this is the case, it seems like it could make it tough to write nice clean code that implements each part of the system separately.
+
+Which one is it?  Is there any approximate form we could give that doesn't involve this gnarly inverse and DAE stuff but still gives some approximation to the right control inputs to cancel out the unmodeled dynamics?
 
 Bugs
 ----
