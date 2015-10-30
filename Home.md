@@ -72,7 +72,7 @@ When we ask GNU Octave to invert `H_m`, we get out a system in expanded state-sp
 
  - there is a trick to realizing systems of this form, possibly relying on the fact that `B_um` is the null space of `B_m` to make things proper.  I haven't found anything suggestive in [6], but this is not my area of expertise.
 
- - a larger segment of the controller (maybe the reference model, adaptive loop and input filter `D(s)` all together) can be realized as a proper system.  If this is the case, it seems like it could make it tough to write nice clean code that implements each part of the system separately.
+ - a larger segment of the controller can be realized properly as a whole, but this specific transfer function cannot.  If this is the case, it seems like it could make it tough to write nice clean code that implements each part of the system separately.
 
 Which one is it?  Is there any approximate form we could give that doesn't involve this gnarly inverse and DAE stuff but still gives some approximation to the right control inputs to cancel out the unmodeled dynamics?
 
