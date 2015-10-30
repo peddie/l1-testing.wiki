@@ -74,7 +74,7 @@ When we ask GNU Octave to invert `H_m`, we get out a system in expanded state-sp
 
  - a larger segment of the controller can be realized properly as a whole, but this specific transfer function cannot.  If this is the case, it seems like it could make it tough to write nice clean code that implements each part of the system separately.
 
-Which one is it?  Is there any approximate form we could give that doesn't involve this gnarly inverse and DAE stuff but still gives some approximation to the right control inputs to cancel out the unmodeled dynamics?
+**Which one is it?  Is there any approximate form we could give that doesn't involve this gnarly inverse and DAE stuff but still gives some approximation to the right control inputs to cancel out the unmodeled dynamics?**
 
 Bugs
 ----
