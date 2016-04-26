@@ -76,6 +76,10 @@ When we ask GNU Octave to invert `H_m`, we get out a system in expanded state-sp
 
 **Which one is it?  Is there any approximate form we could give that doesn't involve this gnarly inverse and DAE stuff but still gives some approximation to the right control inputs to cancel out the unmodeled dynamics?**
 
+### Update
+
+Personal communication with some L1 researchers yielded "yeah, that's tricky; people have published various ways to work around it."  There is no trick based on the fact that `B_um` is in the null space of `B_m`.  The AirStar design paper [10] segments the input filter `C(s)` into two parts: "C(s) is a strictly proper stable filter and C_2(s) is selected to ensure that C_2(s)H_m^-1H_um is also proper and stable."  This seems analogous to #2 above.
+
 Bugs
 ----
 
@@ -103,3 +107,5 @@ References
 [8] [Analysis of Linear L1 Adaptive Control Architectures for Aerospace Applications](http://lup.lub.lu.se/luur/download?func=downloadFile&recordOId=3402215&fileOId=3909784)
 
 [9] [Augmenting L1 adaptive control of piecewise constant type to a fighter aircraft](http://www.control.lth.se/documents/2012/pett_etal2012gnc.pdf)
+
+[10] [L1 Adaptive Control Design for NASA AirSTAR Flight Test Vehicle](http://www.enu.kz/repository/2009/AIAA-2009-5738.pdf)
